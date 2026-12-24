@@ -1,39 +1,48 @@
 # Piprlnd
 
-Osobný Frankenstein Linux pre Raspberry Pi 400. Nie je to distribúcia pre
-všetkých a nemá vlastnú stránku. Kto to objaví, môže si to skúsiť.
+A small desktop layer for the Raspberry Pi 400, built for one machine and
+one person. It is published here for anyone who stumbles across it, but it
+makes no promises and has no website, roadmap or support desk.
 
-*Personal Frankenstein Linux layer for the Raspberry Pi 400, built on
-Raspberry Pi OS Lite arm64 (Debian 13). Slovak by default, one red colour.*
+![The Piprlnd desktop](assets/desktop.png)
 
-![Plocha Piprlnd](assets/desktop.png)
+## What it is
 
-## Čo to je
+Piprlnd sits on top of Raspberry Pi OS Lite (64 bit, Debian 13). It is not
+an ISO and not a distribution. An install script adds a Hyprland desktop
+from trixie-backports, a top bar and a bottom dock built with waybar, a
+fuzzel menu, the foot terminal and Vivaldi as the only browser.
 
-Vrstva nad Raspberry Pi OS Lite arm64, nie vlastné ISO. Hyprland z
-trixie-backports, waybar hore aj ako dock dole, fuzzel menu, foot terminál,
-Vivaldi ako jediný prehliadač. Biela a jedna červená #D81E3A podľa loga,
-červené monochromatické ikonky, logo v Plymouth pri boote a vo fastfetchi
-ako ASCII malina. Plocha nabehne aj bez monitora (headless výstup), takže
-noVNC na porte 6080 a Raspberry Pi Connect fungujú od prvého bootu.
+The whole look comes from the logo: white, plus a single raspberry red,
+#D81E3A. Icons are monochrome red, the terminal is white with red text,
+the logo shows up in Plymouth while booting and as an ASCII raspberry in
+fastfetch.
 
-Z tucniaK. si Piprlnd berie len to, čo sa hodí do práce: grafický výber
-Wi-Fi namiesto textového nmtui (po pripojení sám skontroluje captive
-portal a otvorí ho vo Vivaldi), snímky obrazovky, históriu schránky,
-notifikácie, nočné svetlo a slovenské hodiny v lište.
+The desktop also starts with no monitor attached, on a headless output.
+That keeps noVNC on port 6080 and Raspberry Pi Connect available from the
+first boot, which is how the machine is normally reached.
 
-![Grafický výber Wi-Fi](assets/wifi.png)
+A few ideas were borrowed from tucniaK., another project of mine, and only
+the ones that earn their place on a desk at work:
 
-## Stiahnutie
+- a graphical Wi-Fi picker instead of a text interface. After connecting
+  it checks for a captive portal and opens it in Vivaldi. Signing in stays
+  manual, nothing is bypassed and no password is stored.
+- screenshots, clipboard history, notifications and a night light toggle
+- a clock that follows the system language
 
-Aktuálna verzia je vždy na R2:
+![Picking a Wi-Fi network](assets/wifi.png)
+
+## Download
+
+The current build is always kept at the same address:
 
 - https://files.kacmar.online/piprlnd/piprlnd-current.tar.gz
 - https://files.kacmar.online/piprlnd/piprlnd-current.tar.gz.sha256
 
-## Inštalácia
+## Install
 
-Na čerstvom Raspberry Pi OS Lite 64 bit:
+On a fresh Raspberry Pi OS Lite 64 bit system:
 
 ```sh
 tar xzf piprlnd-current.tar.gz
@@ -42,29 +51,31 @@ sudo ./install.sh
 sudo systemctl start piprlnd-desktop
 ```
 
-install.sh je idempotentný, dá sa pustiť opakovane. Zmeny konfigurácie sa
-nasadzujú cez deploy.sh bez preinštalovania:
+The installer is idempotent, so running it again is safe. Configuration
+changes can be pushed to a running machine without reinstalling:
 
 ```sh
-./deploy.sh piprlnd@adresa-pi400
+./deploy.sh piprlnd@your-pi400-address
 ```
 
-Šablóna cloud-init pre SD kartu je v sd/. Pred použitím si do nej daj
-vlastné heslo alebo SSH kľúč, žiadne predvolené heslo tam nie je.
+There is also a cloud-init template for an SD card in `sd/`. Put your own
+password hash or SSH key in it before use. It ships with no default
+password.
 
-## Skratky
+## Shortcuts
 
-Super alebo Super+M menu, Super+Enter terminál, Super+B Vivaldi,
-Super+E súbory, Super+V história schránky, Super+Shift+S snímka výrezu,
-Print snímka celej plochy, Super+1 až 4 pracovné plochy. Celý zoznam je
-v menu pod položkou Skratky.
+Super or Super+M opens the menu, Super+Enter a terminal, Super+B Vivaldi,
+Super+E files, Super+V clipboard history, Super+Shift+S a screenshot of a
+selected area, Print the whole screen, Super+1 to 4 switches workspaces.
+The full list lives in the menu, under Shortcuts.
 
-## Poznámky
+## Notes
 
-- Wi-Fi krajina je SK, inak je Wi-Fi blokovaná cez rfkill.
-- fastfetch sa priznáva ako Piprlnd cez os-release, ID zostáva debian.
-- Captive portal sa neobchádza. Skript ho len zistí a otvorí vo Vivaldi,
-  prihlásenie je ručné.
-- labwc zostáva len ako záchranná cesta, keby Hyprland nenabehol.
+- The Wi-Fi country defaults to SK. Change it, or Wi-Fi stays blocked by
+  rfkill.
+- fastfetch reports the system as Piprlnd through os-release, while the
+  ID stays `debian` so apt and raspi-config keep working.
+- labwc remains installed purely as a fallback in case Hyprland ever
+  fails to start.
 
-MIT licencia, pozri LICENSE.
+MIT licensed, see LICENSE.
