@@ -1,0 +1,12 @@
+[Icon Theme]
+Name=Piprlnd
+Comment=Cervene monochromaticke ikonky Piprlnd
+Inherits=hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=64
+MinSize=16
+MaxSize=256
+Type=Scalable
+Context=Applications

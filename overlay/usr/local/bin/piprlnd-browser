@@ -1,0 +1,2 @@
+#!/bin/sh
+exec vivaldi-stable --ozone-platform=wayland --no-first-run "$@"

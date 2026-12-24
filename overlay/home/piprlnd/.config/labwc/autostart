@@ -1,0 +1,6 @@
+swaybg -i /usr/share/piprlnd/wallpaper.png -m fill &
+waybar &
+waybar -c "$HOME/.config/waybar/config-dock.jsonc" -s "$HOME/.config/waybar/style-dock.css" &
+wayvnc 127.0.0.1 5900 &
+command -v mako >/dev/null 2>&1 && mako &
+command -v cliphist >/dev/null 2>&1 && wl-paste --watch cliphist store &

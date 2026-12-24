@@ -1,0 +1,10 @@
+#!/bin/sh
+# Nocne svetlo pre stary monitor v praci, zapnut a vypnut jednym klikom.
+set -u
+if pgrep -x wlsunset >/dev/null 2>&1; then
+  pkill -x wlsunset
+  notify-send -a Piprlnd "Nočné svetlo" "Vypnuté" 2>/dev/null || true
+else
+  wlsunset -l 48.72 -L 21.26 -t 3500 -T 6500 >/dev/null 2>&1 &
+  notify-send -a Piprlnd "Nočné svetlo" "Zapnuté" 2>/dev/null || true
+fi

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Poznamky
+Exec=mousepad %U
+Icon=piprlnd-notes
+Type=Application
+Categories=Utility;TextEditor;

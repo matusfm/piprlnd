@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Vim
+Exec=foot vim %F
+Icon=piprlnd-terminal
+Type=Application
+Categories=Utility;TextEditor;

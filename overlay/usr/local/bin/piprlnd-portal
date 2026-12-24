@@ -1,0 +1,14 @@
+#!/bin/sh
+# Captive portal: zisti, ci siet drzi portal, a otvori ho vo Vivaldi.
+# Automaticke prihlasenie sem pride az podla skutocneho formulara
+# zachyteneho v praci na pracovnej siete. Heslo sa sem nikdy nepise.
+set -eu
+TEST_URL="http://connectivitycheck.gstatic.com/generate_204"
+CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$TEST_URL" || echo 000)"
+if [ "$CODE" = "204" ]; then
+  echo "Internet ide, portal nedrzi."
+  exit 0
+fi
+echo "Portal pravdepodobne drzi, kod $CODE. Otvaram vo Vivaldi."
+# Presmerovanie portalu zachyti prehliadac sam na http stranke.
+exec vivaldi-stable "http://neverssl.com"

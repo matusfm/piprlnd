@@ -1,0 +1,13 @@
+[Unit]
+Description=Piprlnd noVNC
+After=network.target piprlnd-desktop.service
+Wants=piprlnd-desktop.service
+
+[Service]
+User=piprlnd
+ExecStart=/usr/bin/websockify --web=/usr/share/novnc 6080 127.0.0.1:5900
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Sieť
+Exec=piprlnd-wifi
+Icon=piprlnd-network
+Type=Application
+Categories=Settings;Network;

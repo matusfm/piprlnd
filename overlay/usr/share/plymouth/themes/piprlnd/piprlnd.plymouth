@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Piprlnd
+Description=Piprlnd boot, cervene logo 01 v strede na bielej
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/piprlnd
+ScriptFile=/usr/share/plymouth/themes/piprlnd/piprlnd.script

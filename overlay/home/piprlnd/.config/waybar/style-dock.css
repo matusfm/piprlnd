@@ -1,0 +1,6 @@
+* { font-family: "Noto Sans", "FontAwesome", sans-serif; font-size: 13px; }
+window#waybar { background: #FFFFFF; color: #D81E3A; border-top: 3px solid #D81E3A; }
+#image { padding: 6px 14px; }
+#image:hover { background: #FBE9ED; border-radius: 10px; }
+
+#image { border: none; box-shadow: none; }

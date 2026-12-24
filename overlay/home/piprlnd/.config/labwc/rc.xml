@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core><decoration>server</decoration><gap>6</gap></core>
+  <theme><name>Piprlnd</name><cornerRadius>6</cornerRadius><font name="Sans" size="11"/></theme>
+  <keyboard>
+    <keybind key="W-Return"><action name="Execute" command="foot"/></keybind>
+    <keybind key="W"><action name="Execute" command="fuzzel"/></keybind>
+    <keybind key="W-d"><action name="Execute" command="fuzzel"/></keybind>
+    <keybind key="W-b"><action name="Execute" command="piprlnd-browser"/></keybind>
+    <keybind key="W-e"><action name="Execute" command="pcmanfm"/></keybind>
+    <keybind key="W-q"><action name="Close"/></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen"/></keybind>
+  </keyboard>
+</labwc_config>

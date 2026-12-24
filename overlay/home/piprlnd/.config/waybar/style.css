@@ -1,0 +1,8 @@
+* { font-family: "Noto Sans", "FontAwesome", sans-serif; font-size: 14px; }
+window#waybar { background: #FFFFFF; color: #111111; border-bottom: 3px solid #D81E3A; }
+#image.logo { padding: 2px 2px 2px 10px; }
+#custom-logo { color: #D81E3A; font-weight: bold; padding: 0 10px 0 4px; }
+#clock, #network, #cpu, #memory, #pulseaudio { padding: 0 8px; }
+#taskbar button { padding: 2px 6px; border-radius: 6px; }
+#taskbar button.active { border-bottom: 3px solid #D81E3A; }
+#taskbar button:hover { background: #FBE9ED; }

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Vivaldi
+Comment=Prehliadac
+Exec=/usr/bin/vivaldi-stable %U
+Icon=piprlnd-vivaldi
+Type=Application
+Categories=Network;WebBrowser;

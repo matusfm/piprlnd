@@ -1,0 +1,106 @@
+#!/bin/sh
+# Piprlnd plocha: Hyprland je predvoleny, labwc je len zachranna cesta.
+# Bez monitora Hyprland dostane headless vystup, aby noVNC
+# aj Raspberry Pi Connect mali co ukazat od prveho bootu.
+set -u
+export XDG_SESSION_TYPE=wayland
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
+HEADLESS=0
+if ! grep -qsx connected /sys/class/drm/card*-*/status 2>/dev/null; then
+  HEADLESS=1
+fi
+
+start_labwc() {
+  export XDG_CURRENT_DESKTOP=labwc
+  if [ "$HEADLESS" = 1 ]; then
+    export WLR_BACKENDS=headless
+    export WLR_HEADLESS_OUTPUTS=1
+    export WLR_RENDERER_ALLOW_SOFTWARE=1
+    export WLR_LIBINPUT_NO_DEVICES=1
+    export LIBSEAT_BACKEND=noop
+  fi
+  exec labwc
+}
+
+if [ "${PIPRLND_SESSION:-hyprland}" = "labwc" ] || ! command -v Hyprland >/dev/null 2>&1; then
+  start_labwc
+fi
+
+export XDG_CURRENT_DESKTOP=Hyprland
+# Na pi400 je KMS karta platform-gpu, v3d karta je len render.
+if [ -e /dev/dri/by-path/platform-gpu-card ]; then
+  export AQ_DRM_DEVICES=/dev/dri/by-path/platform-gpu-card
+fi
+if [ "$HEADLESS" = 1 ]; then
+  export LIBSEAT_BACKEND=noop
+  export AQ_NO_KMS_REQUIREMENT=1
+  export WLR_RENDERER_ALLOW_SOFTWARE=1
+fi
+
+Hyprland &
+HYPR_PID=$!
+trap 'kill "$HYPR_PID" 2>/dev/null' TERM INT
+
+# Pockaj, kym Hyprland odpoveda na hyprctl. Podpis instancie si
+# hyprctl sam nenajde, treba ho vycitat z runtime adresara.
+READY=0
+I=0
+while [ "$I" -lt 40 ]; do
+  if ! kill -0 "$HYPR_PID" 2>/dev/null; then
+    break
+  fi
+  SIG="$(ls -t "$XDG_RUNTIME_DIR/hypr" 2>/dev/null | head -n 1)"
+  if [ -n "$SIG" ]; then
+    export HYPRLAND_INSTANCE_SIGNATURE="$SIG"
+    if hyprctl monitors >/dev/null 2>&1; then
+      READY=1
+      break
+    fi
+  fi
+  I=$((I + 1))
+  sleep 0.5
+done
+
+if [ "$READY" != 1 ]; then
+  echo "Hyprland nenabehol, vraciam sa na labwc." >&2
+  kill "$HYPR_PID" 2>/dev/null || true
+  start_labwc
+fi
+
+# Bez monitora vytvor headless vystup, inak nema wayvnc co snimat.
+if [ "$HEADLESS" = 1 ]; then
+  if ! hyprctl monitors 2>/dev/null | grep -q '^Monitor '; then
+    hyprctl output create headless >/dev/null 2>&1 || true
+    sleep 1
+  fi
+fi
+
+# Skutocny Wayland socket Hyprlandu, Connect wayvnc si ho sam nenajde.
+SOCKET="$(ls -t "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -n 1)"
+if [ -n "$SOCKET" ]; then
+  export WAYLAND_DISPLAY="$(basename "$SOCKET")"
+  systemctl --user set-environment WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_CURRENT_DESKTOP=Hyprland HYPRLAND_INSTANCE_SIGNATURE="${HYPRLAND_INSTANCE_SIGNATURE:-}" 2>/dev/null || true
+  dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP 2>/dev/null || true
+fi
+
+swaybg -i /usr/share/piprlnd/wallpaper.png -m fill &
+command -v mako >/dev/null 2>&1 && mako &
+command -v cliphist >/dev/null 2>&1 && wl-paste --watch cliphist store &
+waybar &
+waybar -c "$HOME/.config/waybar/config-dock.jsonc" -s "$HOME/.config/waybar/style-dock.css" &
+wayvnc 127.0.0.1 5900 &
+
+# Connect wayvnc bezal proti starej ploche, prepni ho na Hyprland.
+if systemctl --user cat rpi-connect-wayvnc.service >/dev/null 2>&1; then
+  systemctl --user restart rpi-connect-wayvnc.service 2>/dev/null || true
+fi
+
+wait "$HYPR_PID"
+STATUS=$?
+# Ked Hyprland spadne hned po starte, nech plocha nezostane cierna.
+if [ "$STATUS" -ne 0 ]; then
+  echo "Hyprland skoncil s kodom $STATUS, vraciam sa na labwc." >&2
+  start_labwc
+fi
+exit "$STATUS"

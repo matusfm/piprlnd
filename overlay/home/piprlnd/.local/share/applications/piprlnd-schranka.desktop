@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Schránka
+Exec=piprlnd-clipboard
+Icon=piprlnd-notes
+Type=Application
+Categories=Utility;

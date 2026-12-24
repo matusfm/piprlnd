@@ -1,0 +1,15 @@
+#!/bin/sh
+# Klavesove skratky Piprlnd na jednom mieste.
+zenity --info --title="Skratky Piprlnd" --width=420 --text="Super            menu
+Super + M        menu
+Super + Enter    terminál
+Super + B        Vivaldi
+Super + E        súbory
+Super + V        história schránky
+Super + Q        zavrieť okno
+Super + F        celá obrazovka
+Super + 1 až 4   pracovné plochy
+Super + Shift + 1 až 4   presunúť okno
+Super + šípky    presun medzi oknami
+Super + Shift + S        snímka výrezu
+Print            snímka celej plochy" 2>/dev/null

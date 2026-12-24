@@ -1,0 +1,7 @@
+check-state.md
+docs/
+*.png
+!wallpaper.png
+!assets/*.png
+!overlay/**/*.png
+.DS_Store

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Nočné svetlo
+Exec=piprlnd-nocne-svetlo
+Icon=piprlnd-settings
+Type=Application
+Categories=Settings;

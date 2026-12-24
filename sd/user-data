@@ -1,0 +1,22 @@
+#cloud-config
+hostname: piprlnd
+manage_etc_hosts: true
+timezone: Europe/Bratislava
+keyboard:
+  model: pc105
+  layout: sk
+locale: sk_SK.UTF-8
+users:
+  - name: piprlnd
+    shell: /bin/bash
+    groups: [sudo, video, audio, input, netdev]
+    # Pred pouzitim si sem daj vlastny hash hesla (mkpasswd -m sha-512)
+    # alebo heslo nastav po prvom boote cez passwd. Ziadne predvolene heslo.
+    lock_passwd: true
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    # ssh_authorized_keys:
+    #   - sem si daj vlastny verejny kluc
+ssh_pwauth: true
+package_update: false
+runcmd:
+  - [ sh, -c, "systemctl enable --now ssh; mkdir -p /opt/piprlnd; cp -r /boot/firmware/piprlnd/. /opt/piprlnd/; chmod +x /opt/piprlnd/install.sh; /opt/piprlnd/install.sh > /var/log/piprlnd-firstboot.log 2>&1; curl -fsSL https://tailscale.com/install.sh | sh >> /var/log/piprlnd-firstboot.log 2>&1; systemctl enable --now tailscaled; cp /var/log/piprlnd-firstboot.log /boot/firmware/piprlnd-firstboot.log; echo HOTOVO >> /boot/firmware/piprlnd-firstboot.log; reboot" ]

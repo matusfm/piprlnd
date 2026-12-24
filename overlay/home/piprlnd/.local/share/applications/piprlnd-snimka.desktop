@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Snímka obrazovky
+Exec=piprlnd-screenshot
+Icon=piprlnd-settings
+Type=Application
+Categories=Utility;

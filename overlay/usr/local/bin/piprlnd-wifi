@@ -1,0 +1,38 @@
+#!/bin/sh
+# Graficky vyber Wi-Fi ako v tucniaK., namiesto textoveho nmtui.
+# Po pripojeni skontroluje captive portal, v praci ho otvori vo Vivaldi.
+set -u
+nmcli radio wifi on 2>/dev/null || true
+LIST=$(nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY device wifi list --rescan yes 2>/dev/null \
+  | awk -F: '$2!="" && !seen[$2]++ {mark=($1=="*")?"* ":""; print mark $2 "\n" $3 "%\n" $4}')
+if [ -z "$LIST" ]; then
+  zenity --error --title="Wi-Fi" --text="Nenašli sa žiadne Wi-Fi siete." 2>/dev/null
+  exit 1
+fi
+PICK=$(printf '%s\n' "$LIST" | zenity --list --title="Wi-Fi" --text="Vyber sieť" \
+  --column="Sieť" --column="Signál" --column="Zabezpečenie" --width=440 --height=380 2>/dev/null) || exit 0
+[ -z "$PICK" ] && exit 0
+SSID=$(printf '%s' "$PICK" | sed 's/^\* //')
+SEC=$(nmcli -t -f SSID,SECURITY device wifi list 2>/dev/null | awk -F: -v s="$SSID" '$1==s {print $2; exit}')
+
+ok() {
+  notify-send -a Piprlnd "Wi-Fi" "Pripojené: $SSID" 2>/dev/null || true
+  # Captive portal v praci: ak drzi, piprlnd-portal otvori Vivaldi.
+  (sleep 2; piprlnd-portal >/dev/null 2>&1) &
+}
+fail() {
+  zenity --error --title="Wi-Fi" --text="Nepodarilo sa pripojiť: $SSID. Skontroluj heslo." 2>/dev/null
+  exit 1
+}
+
+# Ulozena siet sa pripoji bez hesla.
+if nmcli -t -f NAME connection show 2>/dev/null | grep -Fxq "$SSID"; then
+  nmcli connection up "$SSID" >/dev/null 2>&1 && { ok; exit 0; }
+fi
+# Otvorena siet heslo nechce.
+if [ -z "$SEC" ] || [ "$SEC" = "--" ]; then
+  nmcli device wifi connect "$SSID" >/dev/null 2>&1 && { ok; exit 0; } || fail
+fi
+PASS=$(zenity --password --title="Wi-Fi $SSID" 2>/dev/null) || exit 0
+[ -z "$PASS" ] && exit 0
+nmcli device wifi connect "$SSID" password "$PASS" >/dev/null 2>&1 && ok || fail

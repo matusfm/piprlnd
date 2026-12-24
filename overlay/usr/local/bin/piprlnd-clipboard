@@ -1,0 +1,6 @@
+#!/bin/sh
+# Historia schranky cez cliphist a cerveny fuzzel, ako v tucniaK.
+set -u
+PICK=$(cliphist list 2>/dev/null | fuzzel --dmenu --prompt="Schránka  " --lines=12) || exit 0
+[ -z "$PICK" ] && exit 0
+printf '%s' "$PICK" | cliphist decode | wl-copy

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Snimka obrazovky: vyrez (predvolene) alebo cela plocha (full).
+# Ulozi do ~/Obrazky/Snimky, skopiruje do schranky, oznami.
+set -u
+DIR="$HOME/Obrázky/Snímky"
+mkdir -p "$DIR"
+FILE="$DIR/snimka-$(date +%Y%m%d-%H%M%S).png"
+if [ "${1:-}" = "full" ]; then
+  grim "$FILE" || exit 1
+else
+  GEOM=$(slurp -b 00000066 -c D81E3A -w 2) || exit 0
+  [ -z "$GEOM" ] && exit 0
+  grim -g "$GEOM" "$FILE" || exit 1
+fi
+wl-copy < "$FILE"
+notify-send -a Piprlnd "Snímka uložená" "$FILE" 2>/dev/null || true

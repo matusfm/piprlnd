@@ -1,0 +1,28 @@
+{
+  "layer": "top", "position": "bottom", "height": 58,
+  "modules-center": ["image#vivaldi", "image#terminal", "image#files", "image#notes", "image#network", "image#menu"],
+  "image#vivaldi": {
+    "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-vivaldi.svg",
+    "size": 38, "on-click": "piprlnd-browser", "tooltip": false
+  },
+  "image#terminal": {
+    "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-terminal.svg",
+    "size": 38, "on-click": "foot", "tooltip": false
+  },
+  "image#files": {
+    "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-files.svg",
+    "size": 38, "on-click": "pcmanfm", "tooltip": false
+  },
+  "image#notes": {
+    "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-notes.svg",
+    "size": 38, "on-click": "mousepad", "tooltip": false
+  },
+  "image#network": {
+    "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-network.svg",
+    "size": 38, "on-click": "piprlnd-wifi", "tooltip": false
+  },
+  "image#menu": {
+    "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-menu.svg",
+    "size": 38, "on-click": "fuzzel", "tooltip": false
+  }
+}

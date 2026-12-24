@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Subory
+Exec=pcmanfm %U
+Icon=piprlnd-files
+Type=Application
+Categories=System;FileTools;FileManager;
