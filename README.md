@@ -30,6 +30,8 @@ the ones that earn their place on a desk at work:
   manual, nothing is bypassed and no password is stored.
 - screenshots, clipboard history, notifications and a night light toggle
 - a clock that follows the system language
+- Waydroid next to Vivaldi in the dock, Android in a landscape tablet
+  layout at 1920x1080
 
 ![Picking a Wi-Fi network](assets/wifi.png)
 

@@ -77,6 +77,41 @@ apt-get install -y --no-install-recommends \
 apt-get install -y --no-install-recommends -t trixie-backports hyprland xwayland || \
   echo "Hyprland z backports sa nepodaril, labwc zostava." >&2
 
+# Waydroid: Android as a landscape tablet, dock icon next to Vivaldi.
+# The Pi 400 needs psi=1 in cmdline or the session will not start. After
+# first adding it a reboot is needed, install.sh does not reboot itself.
+apt-get install -y --no-install-recommends -t trixie-backports waydroid || \
+  echo "Waydroid from backports failed." >&2
+if [ -f /boot/firmware/cmdline.txt ]; then
+  if ! grep -qw 'psi=1' /boot/firmware/cmdline.txt; then
+    cp -a /boot/firmware/cmdline.txt /boot/firmware/cmdline.txt.bak-waydroid
+    sed -i 's/$/ psi=1/' /boot/firmware/cmdline.txt
+    echo "Added psi=1 to cmdline.txt, reboot after install."
+  fi
+fi
+# Initialize with GAPPS only once, the images are over a gigabyte.
+if command -v waydroid >/dev/null 2>&1 && [ ! -d /var/lib/waydroid/images ]; then
+  waydroid init -s GAPPS || echo "Waydroid init failed, try manually: sudo waydroid init -s GAPPS" >&2
+fi
+if [ -d /var/lib/waydroid ]; then
+  # Landscape tablet mode: 1920x1080 at density 240, smallest width
+  # works out to 720 dp, so Android uses the tablet layout.
+  if [ -f /var/lib/waydroid/waydroid.cfg ]; then
+    sed -i '/^persist\.waydroid\.width/d; /^persist\.waydroid\.height/d' /var/lib/waydroid/waydroid.cfg
+    if grep -q '^\[properties\]' /var/lib/waydroid/waydroid.cfg; then
+      sed -i '/^\[properties\]/a persist.waydroid.width = 1920\npersist.waydroid.height = 1080' /var/lib/waydroid/waydroid.cfg
+    else
+      printf '\n[properties]\npersist.waydroid.width = 1920\npersist.waydroid.height = 1080\n' >> /var/lib/waydroid/waydroid.cfg
+    fi
+  fi
+  touch /var/lib/waydroid/waydroid_base.prop
+  sed -i '/^ro\.sf\.lcd_density=/d; /^persist\.waydroid\.width=/d; /^persist\.waydroid\.height=/d' /var/lib/waydroid/waydroid_base.prop
+  printf 'ro.sf.lcd_density=240\npersist.waydroid.width=1920\npersist.waydroid.height=1080\n' >> /var/lib/waydroid/waydroid_base.prop
+  systemctl enable waydroid-container 2>/dev/null || true
+  # The container mounts the user Pulse socket and will not start without it.
+  systemctl --global enable pipewire-pulse 2>/dev/null || true
+fi
+
 # Vivaldi hlavny prehliadac.
 apt-get install -y vivaldi-stable
 

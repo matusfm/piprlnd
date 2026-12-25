@@ -1,9 +1,13 @@
 {
   "layer": "top", "position": "bottom", "height": 58,
-  "modules-center": ["image#vivaldi", "image#terminal", "image#files", "image#notes", "image#network", "image#menu"],
+  "modules-center": ["image#vivaldi", "image#waydroid", "image#terminal", "image#files", "image#notes", "image#network", "image#menu"],
   "image#vivaldi": {
     "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-vivaldi.svg",
     "size": 38, "on-click": "piprlnd-browser", "tooltip": false
+  },
+  "image#waydroid": {
+    "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-waydroid.svg",
+    "size": 38, "on-click": "piprlnd-waydroid", "tooltip": false
   },
   "image#terminal": {
     "path": "/home/piprlnd/.local/share/icons/Piprlnd/scalable/apps/piprlnd-terminal.svg",

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Waydroid
+Comment=Android in landscape tablet mode
+Exec=piprlnd-waydroid
+Icon=piprlnd-waydroid
+Type=Application
+Categories=System;Emulator;

@@ -1,0 +1,28 @@
+#!/bin/sh
+# Waydroid in Piprlnd: Android as a landscape tablet, 1920x1080.
+# The session runs in the background, a dock click shows the Android desktop.
+set -u
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+if [ -z "${WAYLAND_DISPLAY:-}" ]; then
+  SOCKET="$(ls -t "$XDG_RUNTIME_DIR"/wayland-[0-9] 2>/dev/null | head -n 1)"
+  [ -n "$SOCKET" ] && export WAYLAND_DISPLAY="$(basename "$SOCKET")"
+fi
+
+# The container mounts the Pulse socket and will not start without it.
+[ -S "$XDG_RUNTIME_DIR/pulse/native" ] || systemctl --user start pipewire-pulse 2>/dev/null || true
+
+STATUS="$(waydroid status 2>/dev/null)"
+if ! printf '%s' "$STATUS" | grep -qi 'Container:[[:space:]]*RUNNING'; then
+  # The session can hang in RUNNING state with a stopped container.
+  waydroid session stop >/dev/null 2>&1 || true
+  sleep 2
+  waydroid session start >/dev/null 2>&1 &
+  I=0
+  while [ "$I" -lt 90 ]; do
+    waydroid status 2>/dev/null | grep -qi 'Container:[[:space:]]*RUNNING' && break
+    I=$((I + 1))
+    sleep 1
+  done
+fi
+
+exec waydroid show-full-ui
